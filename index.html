@@ -652,6 +652,7 @@ if(!DB.v){DB.profiles.forEach(p=>{const y=p.age<=7;p.ageAt=Date.now();p.lastStar
 function setAgeLevels(p){const s=startLevel(curAge(p));p.lastStart=s;for(const k in p.areas){const a=p.areas[k];if(a.level)a.level=s}}
 function growUp(p){/* as a child gets older, lift every subject to at least their new age level */const s=startLevel(curAge(p));if(s>(p.lastStart||0)){for(const k in p.areas){const a=p.areas[k];if(a.level)a.level=Math.min(MAXL,Math.max(a.level,s))}p.lastStart=s}}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(DB))}catch(e){}};
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 let ME=null;
 const pname=p=>p.name||`Age ${curAge(p)} player`;
 const young=()=>ME&&curAge(ME)<=7;
